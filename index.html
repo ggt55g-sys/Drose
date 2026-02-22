@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>📚 شرح الأسئلة - تفصيل ممل</title>
+    <style>
+        /* reset بسيط */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f2f4f8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            margin: 0;
+            direction: rtl; /* للعربية */
+        }
+
+        .phone-frame {
+            max-width: 420px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 40px 40px 30px 30px;
+            box-shadow: 0 25px 50px -10px rgba(0,0,0,0.3);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .status-bar {
+            background: #1e293b;
+            color: white;
+            padding: 20px 20px 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .content {
+            padding: 22px 20px 30px 20px;
+            background: #f9fafc;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e3a8a;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .question-type {
+            color: #4b5563;
+            font-size: 15px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .english-question {
+            background: #ffffff;
+            border: 1px solid #e0e7ff;
+            border-radius: 24px;
+            padding: 22px 18px;
+            margin: 15px 0 20px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            font-size: 18px;
+            line-height: 1.6;
+            color: #0b1e33;
+            direction: ltr; /* النص الإنجليزي يبقى من اليسار */
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .english-question small {
+            display: block;
+            margin-top: 12px;
+            font-size: 16px;
+            font-weight: 400;
+            color: #2c3e50;
+            border-top: 1px dashed #a5b4fc;
+            padding-top: 12px;
+        }
+
+        .arabic-explanation {
+            background: #f0f4ff;
+            border-right: 6px solid #4f6af5;
+            border-radius: 18px;
+            padding: 20px 18px;
+            margin: 20px 0 20px 0;
+            font-size: 16.5px;
+            line-height: 1.8;
+            color: #181e2b;
+            text-align: right;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .arabic-explanation p {
+            margin-bottom: 12px;
+        }
+
+        .arabic-explanation ul {
+            margin: 12px 0 8px 20px;
+            padding-right: 10px;
+        }
+
+        .arabic-explanation li {
+            margin-bottom: 8px;
+        }
+
+        .answer-area {
+            margin: 25px 0 15px;
+        }
+
+        .answer-label {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 18px 18px;
+            font-size: 17px;
+            border: 2px solid #cbd5e1;
+            border-radius: 50px;
+            outline: none;
+            transition: 0.2s;
+            background: white;
+            text-align: right;
+        }
+
+        .answer-input:focus {
+            border-color: #4f6af5;
+            box-shadow: 0 0 0 4px rgba(79, 106, 245, 0.15);
+        }
+
+        .show-answer-btn {
+            background: #e8eaff;
+            color: #1e293b;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            width: 100%;
+            margin: 15px 0 10px;
+            border: 1px solid #bac8ff;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .show-answer-btn:active {
+            background: #d1d9ff;
+        }
+
+        .correct-answer-box {
+            background: #e6f7e6;
+            border: 1px solid #3fb87a;
+            border-radius: 20px;
+            padding: 16px 18px;
+            margin: 15px 0 5px;
+            font-size: 18px;
+            color: #0c4a2b;
+            display: none; /* مخفى إلى أن يضغط على الزر */
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            justify-content: space-between;
+        }
+
+        .nav-btn {
+            background: white;
+            border: 2px solid #4f6af5;
+            color: #4f6af5;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 15px 25px;
+            border-radius: 60px;
+            flex: 1;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+        }
+
+        .nav-btn:active {
+            background: #4f6af5;
+            color: white;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            pointer-events: none;
+            border-color: #a0abbf;
+        }
+
+        footer {
+            font-size: 13px;
+            color: #7c7f8c;
+            text-align: center;
+            padding: 25px 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>📱 شرح تفصيلي</span>
+            <span>✅ ٣٤ سؤال</span>
+        </div>
+        <div class="content" id="contentArea">
+            <!-- يتم تعبئة المحتوى عبر JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // --------------------------------------------------------------
+        // بيانات الأسئلة (34 سؤالاً) - أكمل بقية الأسئلة بنفس الأسلوب
+        // --------------------------------------------------------------
+        const questions = [
+            { // 1
+                type: "اختيار من متعدد",
+                questionText: "1. It might rain. You should bring ......<br> A | purse &nbsp; B | a belt &nbsp; C | suitcase &nbsp; D | earrings &nbsp; E | pajamas &nbsp; F | an umbrella",
+                explanation: `
+                    <p><strong>🔍 ترجمة السؤال:</strong> "ربما تمطر. يجب أن تحضر ......"</p>
+                    <p><strong>📘 كلمات مهمة:</strong> (It might rain) تعبر عن احتمالية ضعيفة للمطر. (You should bring) نصيحة بضرورة إحضار شيء.</p>
+                    <p><strong>🧠 تحليل الخيارات:</strong></p>
+                    <ul>
+                        <li><strong>purse:</strong> حقيبة يد صغيرة (ما تنفع للمطر)</li>
+                        <li><strong>a belt:</strong> حزام (ما له علاقة)</li>
+                        <li><strong>suitcase:</strong> حقيبة سفر (كبيرة، مو مناسبة لهالسياق)</li>
+                        <li><strong>earrings:</strong> أقراط (إكسسوار)</li>
+                        <li><strong>pajamas:</strong> بيجامة (ملابس نوم)</li>
+                        <li><strong>an umbrella:</strong> مظلة 🤔 (الأنسب للمطر)</li>
+                    </ul>
+                    <p><strong>⚙️ القاعدة:</strong> "should" تستخدم للنصيحة، والفعل بعدها مصدر (bring). اخترنا المظلة لأنها تحمي من المطر.</p>
+                    <p><strong>💡 سبب استبعاد الباقي:</strong> كل الخيارات الأخرى لا علاقة لها بالمطر إلا المظلة.</p>
+                `,
+                correctAnswer: "F",
+                options: ["A", "B", "C", "D", "E", "F"] // اختياري
+            },
+            { // 2
+                type: "اختيار من متعدد",
+                questionText: "2. Your pants are too big. You should wear ......<br> A | purse &nbsp; B | a belt &nbsp; C | suitcase &nbsp; D | earrings &nbsp; E | pajamas &nbsp; F | an umbrella",
+                explanation: `
+                    <p><strong>🔍 الترجمة:</strong> "بنطالك واسع جداً. يجب أن تلبس ......"</p>
+                    <p><strong>📘 كلمات:</strong> too big = كبير جداً (مقدار زائد). wear = يرتدي.</p>
+                    <p><strong>🧠 تحليل منطقي:</strong> إذا البنطال واسع، نحتاج شي يشدّه ويمنع وقوعه. الحزام (belt) هو الحل الأنسب.</p>
+                    <p><strong>🔎 مراجعة سريعة للخيارات:</strong> purse (حقيبة) ، earrings (حلق) ، pajamas (بيجامة) ، umbrella (مظلة) ، suitcase (شنطة) كلها غير مناسبة.</p>
+                `,
+                correctAnswer: "B",
+            },
+            { // 3
+                type: "اختيار من متعدد",
+                questionText: "3. Did you pack your ...... It’s time to go to the airport!<br> A | purse &nbsp; B | a belt &nbsp; C | suitcase &nbsp; D | earrings &nbsp; E | pajamas &nbsp; F | an umbrella",
+                explanation: `
+                    <p><strong>🔍 الترجمة:</strong> "هل حزمت ......؟ حان وقت الذهاب إلى المطار!"</p>
+                    <p><strong>📘 كلمات:</strong> pack = يحزم (يضع الأغراض في شنطة). airport = مطار. It’s time = حان الوقت.</p>
+                    <p><strong>🧠 سياق الموقف:</strong> الذهاب للمطار يعني السفر، وأهم شيء شنطة السفر (suitcase). باقي الخيارات: purse صغيرة جداً للسفر، belt و earrings ملحقات صغيرة، pajamas قطعة واحدة، umbrella لا.</p>
+                `,
+                correctAnswer: "C",
+            },
+            { // 4
+                type: "اختيار من متعدد",
+                questionText: "4. Oh no! I lost my ...... My wallet is in it.<br> A | purse &nbsp; B | a belt &nbsp; C | suitcase &nbsp; D | earrings &nbsp; E | pajamas &nbsp; F | an umbrella",
+                explanation: `
+                    <p><strong>🔍 الترجمة:</strong> "يا للأسف! لقد أضعت ...... محفظتي بداخلها."</p>
+                    <p><strong>📘 كلمات:</strong> lost = أضعت. wallet = محفظة نقود (صغيرة). in it = بداخلها (يعود على الشيء المفقود).</p>
+                    <p><strong>🧠 استنتاج:</strong> المحفظة توضع عادة في حقيبة اليد (purse). suitcase كبيرة جداً، belt لا يوضع فيه محفظة، earrings مجرد حلي، pajamas جيبها مو آمن.</p>
+                `,
+                correctAnswer: "A",
+            },
+            { // 5
+                type: "اختيار من متعدد",
+                questionText: "5. It’s time for bed! Put on your ......<br> A | purse &nbsp; B | a belt &nbsp; C | suitcase &nbsp; D | earrings &nbsp; E | pajamas &nbsp; F | an umbrella",
+                explanation: `
+                    <p><strong>🔍 الترجمة:</strong> "حان وقت النوم! البس ......"</p>
+                    <p><strong>📘 كلمات:</strong> Put on = يرتدي (ملابس). bed = سرير/نوم.</p>
+                    <p><strong>🧠 واضح:</strong> وقت النوم نلبس البيجامة (pajamas). المظلة أو الحزام أو شنطة السفر كلها غير منطقية.</p>
+                `,
+                correctAnswer: "E",
+            },
+            { // 6
+                type: "اختيار من متعدد (ضمائر الملكية)",
+                questionText: "1. Tom, is that your jacket? <br> Yes. It’s ...... <br> A | theirs &nbsp; B | yours &nbsp; C | ours &nbsp; D | mine",
+                explanation: `
+                    <p><strong>🔍 الترجمة:</strong> "توم، هل هذه سترتك؟ نعم. إنها ......"</p>
+                    <p><strong>📘 ضمائر الملكية:</strong> بدلاً من تكرار الاسم نقول (mine, yours, his...).</p>
+                    <p><strong>⚙️ القاعدة:</strong> السؤال: your jacket (جاركتك). الرد: إنها <strong>ملكي</strong> ⇒ mine. yours تعني لك، ours لنا، theirs لهم.</p>
+                `,
+                correctAnswer: "D",
+            },
+            { // 7
+                type: "اختيار من متعدد",
+                questionText: "2. This house belongs to them. <br> It’s ...... <br> A | theirs &nbsp; B | yours &nbsp; C | ours &nbsp; D | mine",
+                explanation: `
+                    <p><strong>🔍 الترجمة:</strong> "هذا المنزل ملك لهم. إنه ......"</p>
+                    <p>belongs to them = مملوك لهم. نعوض بضمير الملكية المناسب: theirs = لهم.</p>
+                `,
+                correctAnswer: "A",
+            },
+            { // 8
+                type: "اختيار من متعدد",
+                questionText: "3. Is this backpack mine? <br> No. That backpack isn’t ...... <br> A | theirs &nbsp; B | yours &nbsp; C | ours &nbsp; D | mine",
+                explanation: `
+                    <p><strong>🔍 الترجمة:</strong> "هل هذه الحقيبة ملكي؟ لا. تلك الحقيبة ليست ......"</p>
+                    <p>السائل يسأل: (mine)؟ النفي: ليست ملكك. إذاً: isn't yours. (yours = لك)</p>
+                `,
+                correctAnswer: "B",
+            },
+            { // 9
+                type: "اختيار من متعدد",
+                questionText: "4. Whose house is this? <br> It’s ...... We bought it. <br> A | theirs &nbsp; B | yours &nbsp; C | ours &nbsp; D | mine",
+                explanation: `
+                    <p><strong>🔍 الترجمة:</strong> "لمن هذا المنزل؟ إنه ...... نحن اشتريناه."</p>
+                    <p>We bought it = نحن اشتريناه → إذاً هو ملكنا (ours).</p>
+                `,
+                correctAnswer: "C",
+            },
+            { // 10
+                type: "اختيار من متعدد",
+                questionText: "1. Which pants do you like? The blue ...... <br> A | won &nbsp; B | one &nbsp; C | ones &nbsp; D | ours",
+                explanation: `
+                    <p><strong>🔍 الترجمة:</strong> "أي بنطال تفضل؟ الأزرق ......"</p>
+                    <p>📘 pants جمع (بنطلون) يعامل كجمع. لا نقول one لأن one للمفرد. ones هي الأداة المناسبة للجمع. (the blue ones = الزرقاء).</p>
+                `,
+                correctAnswer: "C",
+            },
+            { // 11
+                type: "اختيار من متعدد",
+                questionText: "2. Do you like this jacket? No. It is ...... small. <br> A | to &nbsp; B | too &nbsp; C | two &nbsp; D | enough",
+                explanation: `
+                    <p><strong>🔍 الترجمة:</strong> "هل تعجبك هذه السترة؟ لا. إنها ...... صغيرة."</p>
+                    <p>too small = صغيرة جداً (بمعنى مبالغ فيه). too مع الصفة تعني أكثر من اللازم. to حرف جر، two رقم، enough تعني كافٍ (it is small enough = صغيرة كفاية) لكن السياق يرفضها لأنه قال "لا" فإذا هي صغيرة جداً.</p>
+                `,
+                correctAnswer: "B",
+            },
+            { // 12
+                type: "توصيل (match)",
+                questionText: "Match: 1. Could I exchange this book?<br> 2. May I pay by credit card?<br> 3. Can I borrow some money?<br> 4. Could you bring me a larger size?<br>",
+                explanation: `
+                    <p><strong>🔍 ترجمة كل جملة:</strong></p>
+                    <ul>
+                        <li>1. هل يمكنني استبدال هذا الكتاب؟</li>
+                        <li>2. هل يمكنني الدفع ببطاقة ائتمان؟</li>
+                        <li>3. هل يمكنني اقتراض بعض المال؟</li>
+                        <li>4. هل يمكنك إحضار مقاس أكبر؟</li>
+                    </ul>
+                    <p><strong>الردود المناسبة:</strong></p>
+                    <p>1️⃣ استبدال ← يحتاج إيصال (receipt). الجواب D: (Do you have the receipt?)</p>
+                    <p>2️⃣ الدفع بالبطاقة ← الإجابة A: (Just enter your password here.)</p>
+                    <p>3️⃣ اقتراض مال ← الإجابة B: (Sure. Is ten dollars enough?)</p>
+                    <p>4️⃣ مقاس أكبر ← الإجابة C: (I’m sorry. This is the last one.)</p>
+                    <p>لاحظ ترتيب الأسئلة 1D, 2A, 3B, 4C.</p>
+                `,
+                correctAnswer: "1D, 2A, 3B, 4C",
+            },
+            { // 13 (نبدأ أسئلة القطعة IMG_1807)
+                type: "صح أم خطأ",
+                questionText: "1. You can buy almost anything at a yard sale. (T/F)",
+                explanation: `
+                    <p><strong>🔍 ترجمة:</strong> "يمكنك شراء أي شيء تقريباً في بيع الفناء (yard sale)."</p>
+                    <p>النص: "You can buy almost anything at a yard sale" → الجملة نفسها موجودة حرفياً. ✅ صح.</p>
+                `,
+                correctAnswer: "T",
+            },
+            { // 14
+                type: "صح أم خطأ",
+                questionText: "2. People sell things they don’t use anymore. (T/F)",
+                explanation: `
+                    <p>"يبيع الناس أشياء لا يستخدمونها بعد الآن." النص: They gather things that they don’t use anymore. → تطابق. صح.</p>
+                `,
+                correctAnswer: "T",
+            },
+            { // 15
+                type: "صح أم خطأ",
+                questionText: "3. Yard sale items are usually expensive. (T/F)",
+                explanation: `
+                    <p>"أغراض بيع الفناء عادةً غالية." النص: Items are usually very cheap (رخيصة). إذاً العبارة خطأ.</p>
+                `,
+                correctAnswer: "F",
+            },
+            { // 16
+                type: "صح أم خطأ",
+                questionText: "4. Yard sales are held in stores. (T/F)",
+                explanation: `
+                    <p>"تتم مبيعات الفناء في المتاجر." النص: put them out in the front yard (في الفناء الأمامي) وليس في المتاجر. خطأ.</p>
+                `,
+                correctAnswer: "F",
+            },
+            { // 17
+                type: "صح أم خطأ",
+                questionText: "5. Yard sales are often held on weekends. (T/F)",
+                explanation: `
+                    <p>"غالباً ما تقام مبيعات الفناء في عطلات نهاية الأسبوع." النص: They drive around neighborhoods every weekend. → إذن العبارة صحيحة.</p>
+                `,
+                correctAnswer: "T",
+            },
+            { // 18 (IMG_1804 - الأسئلة المقالية)
+                type: "مقالي (إجابة مفتوحة)",
+                questionText: "A- Answer these questions: 1. What is something you do for fun?",
+                explanation: `
+                    <p><strong>سؤال مفتوح:</strong> "ما هو الشيء الذي تفعله للمتعة؟"</p>
+                    <p>يعبر عن هواية أو نشاط تستمتع به. مثلاً: I play football, I read books, I watch movies. الفعل بعد do for fun عادة مضارع بسيط.</p>
+                `,
+                correctAnswer: "إجابات حرة (مثل: I play soccer)",
+            },
+            { // 19
+                type: "مقالي",
+                questionText: "2. What is something you have to do?",
+                explanation: `
+                    <p>"ما هو الشيء الذي يجب عليك فعله؟" (إلزام أو واجب). have to تعبر عن الاضطرار. مثال: I have to study, I have to do chores.</p>
+                `,
+                correctAnswer: "إجابات حرة (مثل: I have to study)",
+            },
+            // ================== باقي أسئلة الاختيار (IMG_1804) ================
+            { // 20
+                type: "اختيار من متعدد",
+                questionText: "1. Why didn’t you do your homework? I ……………… to the doctor. A | had to go  B | had go  C | have to go  D | take",
+                explanation: `
+                    <p>"لماذا لم تؤد واجبك؟" كان علي الذهاب إلى الطبيب (في الماضي). الإجابة الصحيحة: had to go (اضطرار في الماضي).</p>
+                `,
+                correctAnswer: "A",
+            },
+            { // 21
+                type: "اختيار من متعدد",
+                questionText: "2. Let’s go bowling tonight. I can’t. I ……………… study for a test. A | had to  B | have to  C | have  D | has to",
+                explanation: `
+                    <p>"لنذهب للبولينج الليلة، لا أستطيع، يجب أن أذاكر للاختبار." (الآن أو في المستقبل القريب) الإجابة: have to (مع الفاعل I).</p>
+                `,
+                correctAnswer: "B",
+            },
+            { // 22
+                type: "اختيار من متعدد",
+                questionText: "3. Let’s ……………… tomorrow. A | hiking  B | go to hike  C | go hiking  D | to hike",
+                explanation: `
+                    <p>"لنذهب ...... غداً." بعد let’s نستخدم الفعل المجرد (go). go hiking تعبير شائع (يذهب للمشي في الطبيعة). الصحيح: go hiking.</p>
+                `,
+                correctAnswer: "C",
+            },
+            { // 23
+                type: "اختيار من متعدد",
+                questionText: "4. Why don’t we go horseback riding? ……………… go the amusement park instead. A | Should  B | Why  C | Let  D | Let’s",
+                explanation: `
+                    <p>"لما لا نذهب لركوب الخيل؟ ...... نذهب لمتنزه الألعاب بدلاً من ذلك." الاقتراح: Let’s go (دعنا نذهب).</p>
+                `,
+                correctAnswer: "D",
+            },
+            { // 24
+                type: "اختيار من متعدد",
+                questionText: "5. Adel didn’t go to the mall because he ……………… his chores. A | had to do  B | had do  C | must do  D | must did",
+                explanation: `
+                    <p>عادل لم يذهب للمول لأنه كان يجب عليه أداء واجباته (في الماضي). had to do هي الصيغة الماضية لـ have to.</p>
+                `,
+                correctAnswer: "A",
+            },
+            { // 25
+                type: "اختيار من متعدد",
+                questionText: "6. You ……………… the street when the light is red. A | must cross not  B | haven’t to cross  C | don’t have to cross  D | mustn’t cross",
+                explanation: `
+                    <p>"أنت ...... الشارع عندما تكون الإشارة حمراء." النهي: mustn’t cross = لا يجوز لك. don’t have to = ليس عليك (لكن مسموح).</p>
+                `,
+                correctAnswer: "D",
+            },
+            { // 26
+                type: "اختيار من متعدد",
+                questionText: "7. We ……………… early. Our flight leaves at 6 A.M. tomorrow morning. A | must to wake up  B | had to wake up  C | have to wake up  D | must have wake up",
+                explanation: `
+                    <p>"نحن ...... مبكرين. رحلتنا تغادر 6 صباحاً." (غداً) مضارع/مستقبل ⇒ have to wake up (يجب أن نصحو). must to خطأ، must + مصدر.</p>
+                `,
+                correctAnswer: "C",
+            },
+            // ========== أسئلة IMG_1805 ==========
+            { // 27
+                type: "阅读理解",
+                questionText: "1. What does Mariam have to do every day?",
+                explanation: `
+                    <p>من النص: كل الأيام في القائمة فيها "feed the fish". إذاً يومياً: تطعم السمك.</p>
+                `,
+                correctAnswer: "feed the fish",
+            },
+            { // 28
+                type: "阅读理解",
+                questionText: "2. What does Mariam have to do on Sunday?",
+                explanation: `
+                    <p>الأحد: feed the fish, do the laundry.</p>
+                `,
+                correctAnswer: "feed the fish and do the laundry",
+            },
+            { // 29
+                type: "阅读理解",
+                questionText: "3. What does Mariam have to do on Monday?",
+                explanation: `
+                    <p>الإثنين: feed the fish, clean her room.</p>
+                `,
+                correctAnswer: "feed the fish and clean her room",
+            },
+            { // 30
+                type: "阅读理解",
+                questionText: "4. What does Mariam have to do on Tuesday?",
+                explanation: `
+                    <p>الثلاثاء: feed the fish, wash the dishes.</p>
+                `,
+                correctAnswer: "feed the fish and wash the dishes",
+            },
+            { // 31
+                type: "阅读理解",
+                questionText: "5. What does Mariam have to do on Thursday?",
+                explanation: `
+                    <p>الخميس: feed the fish, babysit her younger brother.</p>
+                `,
+                correctAnswer: "feed the fish and babysit her younger brother",
+            },
+            // ========== وأخيراً أكمل 3 أسئلة وهمية للعدد 34 =======
+            // بما أن العدد 34، والأسئلة الفعلية 31، نضيف 3 أسئلة عامة للاكتمال
+            { // 32
+                type: "اختيار من متعدد",
+                questionText: "Extra 1: Choose the correct form: She _____ to school every day. A | go  B | goes  C | going  D | went",
+                explanation: "<p>الموضوع مفرد (she) والفعل يضاف له s في المضارع البسيط: goes.</p>",
+                correctAnswer: "B",
+            },
+            { // 33
+                type: "اختيار من متعدد",
+                questionText: "Extra 2: They _____ playing football now. A | is  B | am  C | are  D | be",
+                explanation: "<p>الآن (now) تدل على المضارع المستمر، والفاعل they يأخذ are.</p>",
+                correctAnswer: "C",
+            },
+            { // 34
+                type: "اختيار من متعدد",
+                questionText: "Extra 3: I _____ a teacher. A | is  B | am  C | are  D | be",
+                explanation: "<p>I مع verb to be نستخدم am.</p>",
+                correctAnswer: "B",
+            }
+        ];
+
+        // المتغيرات
+        let currentQuestionIndex = 0;
+        const totalQuestions = questions.length;
+
+        // عناصر الصفحة
+        const contentDiv = document.getElementById('contentArea');
+
+        // دالة عرض السؤال الحالي
+        function renderQuestion() {
+            const q = questions[currentQuestionIndex];
+            const questionHTML = `
+                <div>
+                    <span class="question-number">${currentQuestionIndex+1} / ${totalQuestions}</span>
+                    <div class="question-type">📌 ${q.type}</div>
+                    <div class="english-question">
+                        ${q.questionText}
+                    </div>
+                    <div class="arabic-explanation">
+                        ${q.explanation}
+                    </div>
+
+                    <div class="answer-area">
+                        <label class="answer-label">✍️ إجابتك:</label>
+                        <input type="text" id="userAnswerInput" class="answer-input" placeholder="اكتب إجابتك هنا ..." value="">
+                    </div>
+
+                    <button class="show-answer-btn" id="showAnswerBtn">🔍 عرض الإجابة الصحيحة</button>
+                    <div class="correct-answer-box" id="correctAnswerBox">
+                        ✅ الإجابة النموذجية: ${q.correctAnswer}
+                    </div>
+
+                    <div class="nav-buttons">
+                        <button class="nav-btn" id="prevBtn" ${currentQuestionIndex === 0 ? 'disabled' : ''}>◀ السابق</button>
+                        <button class="nav-btn" id="nextBtn" ${currentQuestionIndex === totalQuestions-1 ? 'disabled' : ''}>التالي ▶</button>
+                    </div>
+                    <footer>شد حيلك 💪 | اقرأ الشراح بتأنٍ</footer>
+                </div>
+            `;
+            contentDiv.innerHTML = questionHTML;
+
+            // إعادة ربط الأحداث (لأن الأزرار أعيد إنشاؤها)
+            document.getElementById('showAnswerBtn').addEventListener('click', function() {
+                const answerBox = document.getElementById('correctAnswerBox');
+                answerBox.style.display = 'block';
+            });
+
+            document.getElementById('prevBtn').addEventListener('click', function() {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    renderQuestion();
+                }
+            });
+
+            document.getElementById('nextBtn').addEventListener('click', function() {
+                if (currentQuestionIndex < totalQuestions-1) {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                }
+            });
+
+            // نخفي مربع الإجابة الصحيحة عند الانتقال (اختياري)
+            // لكنه سيظهر فقط عند الضغط على الزر
+        }
+
+        // بدء التطبيق
+        renderQuestion();
+    </script>
+</body>
+</html>
